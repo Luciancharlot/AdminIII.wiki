@@ -92,11 +92,24 @@ Chaque Vm après avoir été initialisée devra être déplacée dans son Vlan (
 
 <details>
 <summary style="cursor: pointer; list-style-type: none;">2.5 Modification des Ips et des passerelles</summary>  
+La commande `nmtui` sera celle qui nous permettra d'effectuer la plupart des modifications.
+
+***
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/60d33b57-86b3-45b8-9516-708796dc89b6)
+
+
+***
+
 Pour client, nous donnerons grâce à la commande `nmtui` l'IP 192.168.20.1 et la passerelle à 192.168.20.254 (adresse de l'interface du routeur correspondante à ce Vlan).  
-Pour serveur, nous donnerons grâce à la commande `nmtui` l'IP 192.168.30.1 et la passerelle à 192.168.30.254 (adresse de l'interface du routeur correspondante à l'autre Vlan). 
-Pour routeur, chaque interface sera configurée avec l'Ip de la Vlan correspondante :
-> VLAN20 : ENS192:192.168.20.254
-> VLAN20 : ENS224:192.168.30.254
+
+Pour serveur, nous donnerons grâce à la commande `nmtui` l'IP 192.168.30.1 et la passerelle à 192.168.30.254 (adresse de l'interface du routeur correspondante à l'autre Vlan).  
+
+Pour routeur, chaque interface sera configurée avec l'Ip de la Vlan correspondante :  
+
+* VLAN20 : ENS192:192.168.20.254  
+
+* VLAN20 : ENS224:192.168.30.254
 </details>
 
 ***
@@ -104,8 +117,11 @@ Pour routeur, chaque interface sera configurée avec l'Ip de la Vlan corresponda
 <details>
 <summary style="cursor: pointer; list-style-type: none;">2.6 Réglage du routeur</summary>  
 Il est important d'ajouter la ligne `net.ipv4.ip_forward = 1` dans le fichier /etc/sysctl.conf.   
-Si cette ligne existe déjà avec la valeur mise a ‘0’, changez la valeur.     
-Ensuite lancez la commande `sysctl -p /etc/sysctl.conf`.      
+
+Si cette ligne existe déjà avec la valeur mise a ‘0’, changez la valeur.  
+   
+Ensuite lancez la commande `sysctl -p /etc/sysctl.conf`.  
+     
 Et redémarrez le service network avec `service network restart`.
 </details>
 
