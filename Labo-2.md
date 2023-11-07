@@ -1,4 +1,4 @@
-# 1 Changer le Hostname et le nom iqn de l'ESXi
+# 1. Changer le Hostname et le nom iqn de l'ESXi
 <details>
 <summary style="cursor: pointer; list-style-type: none;">1.1 Activation du protocole SSH dans la machine hôte ESXi</summary>
 Pour accéder à la machine hôte de notre interface ESXi en SSH, nous devons d'abord activer le protocole.  
