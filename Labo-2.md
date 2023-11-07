@@ -104,3 +104,15 @@ On va aller chercher l'ISO qui est située dans la banque de données ISO déjà
 ![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/fbde5a18-244f-4e3e-b18b-da59ab7acfb3)
 ***
 </details>
+<details>
+<summary style="cursor: pointer; list-style-type: none;">2.4 Configuration de Windows Server</summary>
+On va ensuite lancer la VM pour démarrer l'installation, au démarrage il faudra sélectionner l'option "Boot normaly" et appuyer sur une touche pour lancer sur l'iso qu'on aura sélectionné.
+L'installation lancée, on choisira d'installer le Windows Server 2022 Standard Evaluation (Desktop Experience), pour avoir une interface graphique. Dans une meilleure pratique on prendrait une version sans interface graphique pour limiter les failles de sécurité et améliorer les performances.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/247655bd-a25c-48ed-ae27-d518ed2235b4)
+***
+Il suffira ensuite de suivre les étapes d'installations, il n'y aura pas de complication. 
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/eadc7094-be40-4178-b576-b3bb34a742a3)
+
+</details>
