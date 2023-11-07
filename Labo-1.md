@@ -1,7 +1,7 @@
 > Groupe 3TL1-7  
 Bryan Devos, Delaunois Louis et Charlot Lucian
 
-# 1 INITIALISATION ESXI
+# 1. INITIALISATION ESXI
 <details>
 <summary style="cursor: pointer; list-style-type: none;">1.1 Allocation de 3 espaces mémoires dans la Vm Esxi</summary>
 Tout d'abord, nous décidons de partitionner le disque principal allioué pour Esxi en plusieurs disques de 25GB, qui nous serviront pour les Vm Centos7 plus tard.
@@ -34,7 +34,7 @@ Ensuite, dans l'interface de gestion, Esxi nous permet d'initialiser et de gére
 ***
 </details> 
 
-# 2 INITIALISATION DES VM CENTOS7
+# 2. INITIALISATION DES VM CENTOS7
 <details>
 <summary style="cursor: pointer; list-style-type: none;">2.1 Initialisation des 3 disques pour les Vm</summary>  
 Une fois dans Esxi, nous créons 3 disques qui auront tous leurs propres Vm installées.  
@@ -125,7 +125,7 @@ Ensuite lancez la commande `sysctl -p /etc/sysctl.conf`.
 Et redémarrez le service network avec `service network restart`.
 </details>
 
-# 3 VISUALISATION DE LA PAGE
+# 3. VISUALISATION DE LA PAGE
 Avant de vouloir visualiser la page, il faut vérifier que toutes les interfaces sont actives avec la commande `nmtui` sur chaque machine.  
 
 
