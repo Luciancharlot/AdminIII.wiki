@@ -1,5 +1,5 @@
 > Groupe 3TL1-7  
-Bryan Devos, Delaunois Louis et Charlot Lucian
+Auteurs : Bryan Devos, Delaunois Louis et Charlot Lucian
 
 # 1. INITIALISATION ESXI
 <details>
