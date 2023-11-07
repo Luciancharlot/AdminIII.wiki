@@ -105,14 +105,82 @@ On va aller chercher l'ISO qui est située dans la banque de données ISO déjà
 ***
 </details>
 <details>
-<summary style="cursor: pointer; list-style-type: none;">2.4 Configuration de Windows Server</summary>
+<summary style="cursor: pointer; list-style-type: none;">2.4 Configuration de Windows Server.</summary>
 On va ensuite lancer la VM pour démarrer l'installation, au démarrage il faudra sélectionner l'option "Boot normaly" et appuyer sur une touche pour lancer sur l'iso qu'on aura sélectionné.
 L'installation lancée, on choisira d'installer le Windows Server 2022 Standard Evaluation (Desktop Experience), pour avoir une interface graphique. Dans une meilleure pratique on prendrait une version sans interface graphique pour limiter les failles de sécurité et améliorer les performances.
+
 ***
 ![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/247655bd-a25c-48ed-ae27-d518ed2235b4)
 ***
 Il suffira ensuite de suivre les étapes d'installations, il n'y aura pas de complication. 
 ***
 ![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/eadc7094-be40-4178-b576-b3bb34a742a3)
-
+***
+Une fois arrivée dans la session du Windows Server, on va aller dans les paramètres pour changer le nom de la machine. Dans notre cas on va simplement l'appeler "Windows-Server". Et on en profitera pour mettre le bon fuseau horaire.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/d21002d4-e671-4c89-87ea-d9da984dd0ca)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/1333f9ec-54c4-4b14-adad-a3f397422f31)
+***
+Il faudra ensuite, dans les propriétés de notre connexion internet, mettre cette machine en IPV4 Statique, dans notre cas : 172.31.234.2, avec le masque 255.255.255.0.
+En DNS Server, nous mettrons sa même adresse, puisqu'il sera son propre serveur DNS.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/a6d742b4-2ff0-42e4-aa9c-865cbec692b6)
+***
+Il faudra impérativement redémarrer la machine pour mettre tout les changements bien à jours.
+On va ensuite aller dans le Server Manager pour faire les configurations suivantes.
+On va rajouter les roles Active Directory, DNS, DHCP et File Sharing à notre Serveur.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/581aac8f-6a11-4777-a04d-8bdc26c8e8f9)
+***
+Une page va s'ouvrir pour nous permettre d'ajouter des rôles. On accepter la première étape.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/ee2f10b9-4871-4254-98d2-6d5450f76f89)
+***
+On va rester sur des rôles de bases.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/db84e728-a257-4149-96b1-3c4ffb01c098)
+***
+Pour le serveur de destination, on va bien évidement sélectionner notre Windows Server (celui dans lequel on est).
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/f06a2af5-bbe2-4bc1-b90d-5d9758927e32)
+***
+On va ensuite sélectionner tous les rôles que l'on veut lui attribuer.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/f22e5055-003b-4a4e-89a6-1039046626a4)
+***
+On pourra ensuite passer toutes les étapes jusqu'à arriver au moment de l'installation de ceux-ci.
+Quand l'installation sera terminée, on pourra voir que nos rôles ont bien été rajoutés.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/eaf88d0a-136d-4b0f-ab88-2fff6a43a230)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/c2d9343b-4c67-40ba-b3a0-ce4ebe15e45f)
+***
+Pour terminer la configuration de notre serveur, il restera encore quelques étapes qui seront répertoriées dans le petit onglet en forme de drapeau dans le Server Manager. 
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/9977a9d6-0c2c-40e6-885e-051cd4610a2c)
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/30a9e313-1961-41cf-b439-82caa6be2297)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/28f71a3c-9a2e-4f0a-859e-acdbb6e9be4f)
+***
+Un avertissement nous dira qu'une délégation pour ce serveur DNS n'a pas pu être faite parce qu'il n'y a pas eu d'autorisation de la zone parente. Dans ce cas ci, on pourra passer cette étape sans soucis.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/1a1849aa-335c-44ae-bae2-c0431335f5ec)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/fe0a5fc2-24c5-4132-8fab-e7ccb236a76c)
+***
+Avant l'installation, un check des prérecquis sera fait, et normalement tout devrait passer sans problème.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/dae091c9-d6bd-4962-8815-5cfd2dfda8db)
+***
+Une fois l'installation faite, on pourra voir que le nom de la session aura changé par rapport aux configurations qu'on aura faites. On peut aussi voir que tous nos rôles ont bien été lancés.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/4ad5bb4b-99e8-4ae0-9f2e-bdd96fff9134)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/445e8025-3e4e-495c-ab9e-9696bae31cc2)
+***
+En invite de commande dans le Windows Server, on peut voir avec la commande "dcdiag" que tout est passé.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/c47b4017-54c0-48df-9a65-1c0400155a08)
+***
+Pareil avec la commande dcdiag /test:DNS
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/37cdf508-8496-4edc-8221-8e900c59a958)
+***
 </details>
