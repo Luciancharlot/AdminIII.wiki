@@ -37,3 +37,48 @@ Pour changer le nom iqn, on tapera la commande "esxcli iscsi adapter set -A vmhb
 <details><summary style="cursor: pointer; list-style-type: none;">1.3 /!\ DESACTIVER le service SSH après utilisation!</summary>
 Une fois les modifications faites, il faudra désactiver le service SSH! Pour ce faire il suffit de refaire le point 1.1, mais pour cette fois ci, le désactiver.
 </details>
+
+# 2. Mise en place de la VM.
+<details>
+<summary style="cursor: pointer; list-style-type: none;">2.1 Configuration du bon VLAN ID.</summary>
+Pour ce faire, il faut aller dans la catégorie "Mise en réseau" de notre interface ESXi. Dans l'onglet "Groupes de ports", on va prendre celui qui s'appelle "VMs" et on va modifier l'ID du VLAN (250 de base) par celui qui correspond à notre ESXi. Il faudra pour se faire simplement aller dans "Modifier les paramètres".  
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/f7ecdab7-e1a1-4097-a8ba-68bee4ca0883)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/b8a68f07-c3b6-48ab-af14-005c6678f3cc)
+
+***
+Par après, dans l'onglet "NIC VMKernel", il faut modifier celui attaché au Groupe de ports "SAN". On lui attribuera une IPv4 Statique qui sera celle attribué. Dans notre cas c'est 10.0.3.34.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/b334b153-3291-4595-85b3-026fbcf5a004)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/56a82f05-4164-43ee-bc23-ffa5fd91779f)
+
+***
+</details>
+
+<details><summary style="cursor: pointer; list-style-type: none;">2.2 Création d'un espace de stockage.</summary>
+Il faudra, avant de créer les VMs, faire un espace de stockage (datastore) pour stocker les fichiers de configuration et les fichiers de disques des machines.
+Pour cette configuration, nous allons travailler avec un SAN distant (piloté par un OS TrueNAS). Notre ESXi y accèdera via le protocole iSCSI.
+Dans l'onglet "Adaptateurs" de la catégorie "Stockage", vous trouverez un adaptateur iSCSI.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/250f1d7f-7e72-4be7-a8d1-0312c2fa024c)
+
+***
+Il faut changer l'Authentification CHAP pour "Utiliser CHAP", le login sera l'ID de notre groupe et le mot de passe sera ...
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/509e716f-e1ef-4d25-b7d6-cb8ef5aa14e4)
+***
+Dans les cibles dynamiques, il faut le changer pour qu'il pointe vers l'adresse IP du TrueNAS. Il s'agit de l'IP .1 du subnet de l'ESXi SAN IP (donc 10.0.3.1).
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/2316e474-2968-4767-bf40-d499107c7578)
+***
+On créer ensuite, en allant dans l'onglet "Banques de données", une nouvelle banque de données qui sera sur l'espace de stockage du TrueNAS. On y attribuera l'entièreté du stockage du TrueNAS (150go).
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/2bde30af-0203-4052-9658-71f2e62e64c9)
+***
+</details>
