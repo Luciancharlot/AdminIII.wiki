@@ -1,3 +1,5 @@
+# Auteur : Bryan Devos
+
 # 1. Changer le Hostname et le nom iqn de l'ESXi
 <details>
 <summary style="cursor: pointer; list-style-type: none;">1.1 Activation du protocole SSH dans la machine hôte ESXi</summary>
