@@ -187,3 +187,29 @@ Pareil avec la commande dcdiag /test:DNS
 ![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/37cdf508-8496-4edc-8221-8e900c59a958)
 ***
 </details>
+
+# 3. Questions
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Qu’est ce qu’une Organisational Unit (OU)? A quoi ça sert?</summary>
+
+***
+Une Organisational Unit fait partie de la structure d'annuaire (Active Directory). Elle permet d'organiser et de hiérarchiser les objets comme par exemple les utilisateurs, les groupes, les ordinateurs qui font partie d'un Active Directory.  
+Elle permet de structurer de manière logique les ressources de l'organisation, ce qui facilite la gestion et l'application de stratégies.  
+  
+Dans un Active Directory, elle peut avoir plusieurs caractéristiques :
+* Conteneur logique : Elle peut regrouper des objets en fonction de critères organisationnels.
+* Politique de groupe : Elle permet d'appliquer des politiques sur des groupes bien précis.
+* Hiérarchie : En en ayant plusieurs, on peut y appliquer une hiérarchie. Ca peut aider dans les entreprises pour mieux voir la structure organisationnelle réelle de celle-ci.
+</details>
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Qu'est-ce qu'une GPO? A quoi ça sert?</summary>
+
+***
+Un GPO (pour Group Policy Object), c'est une fonctionnalité d'Active Directory. Cette fonctionnalité permet de gérer la configuration des ordinateurs et utilisateurs dans un environnement Windows.  
+Un GPO permet de définir facilement des paramètres de sécurité, des configurations du système d'exploitation, des scripts de connexion, etc, des différents postes qui se trouvent dans un Active Directory.
+</details>
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Dans les User Groups, quelle est la différence entre un Security Group et un
+Distribution group? Quels sont les scopes possible d’un Security Group et à quoi
+correspond chaque scope?</summary>
+</details>
