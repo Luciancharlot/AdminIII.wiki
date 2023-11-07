@@ -82,3 +82,25 @@ On créer ensuite, en allant dans l'onglet "Banques de données", une nouvelle b
 ![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/2bde30af-0203-4052-9658-71f2e62e64c9)
 ***
 </details>
+<details>
+<summary style="cursor: pointer; list-style-type: none;">2.3 Création d'une VM.</summary>
+Une fois le stockage créé, on pourra passer à la création de VMs.  
+Dans l'onglet "Machines Virtuelles", vous allez créer une nouvelle VM, dans notre cas on l'appelera Windows_Server et on y installera une version Windows - Microsoft Windows Server 2022 (64 bits).
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/1d4b2faf-2dfd-4c26-8331-ee57276adcde)
+
+***
+Pour cette VM, on va sélectionner le Stockage qu'on vient de créer. Qui est donc celui du TrueNAS de 150go.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/de0f258b-abac-4807-bea7-875fe0b3ec12)
+***
+On va lui attribuer 2 coeurs, 2Go de RAM, 50Go de disque (en sélectionnant "A provisionnement dynamique", pour permettre de gérer le stockage en fonction du besoin).
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/3e2541d8-5e16-4669-a60f-661bbd704124)
+***
+On va aller chercher l'ISO qui est située dans la banque de données ISO déjà existante et on va y sélectionner le SERVER_EVAL.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/fbde5a18-244f-4e3e-b18b-da59ab7acfb3)
+***
+</details>
