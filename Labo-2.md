@@ -1,5 +1,5 @@
 > Groupe 3TL1-7  
-Auteur : Bryan Devos
+Auteur : Bryan Devos, Lucian Charlot
 
 # 1. Changer le Hostname et le nom iqn de l'ESXi
 <details>
