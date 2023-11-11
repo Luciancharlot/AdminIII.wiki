@@ -1,4 +1,4 @@
-> Groupe 3TL1-7  
+> Groupe 3TL1-5  
 Auteur : Bryan Devos, Lucian Charlot
 
 # 1. Changer le Hostname et le nom iqn de l'ESXi
