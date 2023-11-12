@@ -78,6 +78,10 @@ Il nous suffira alors de le déplacer en faisant un clic droit dessus, un clic s
 ***
 ![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/dfffd7c1-d213-4caa-a040-f87a762670dd)
 ***
+Une fois que tout ça est fait, on pourra vérifier que c'est bon en essayant de nous connecter à notre session administrateur sur l'ordinateur Client.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/6f0b6957-e5b6-4356-aea0-c6b5405892b6)
+***
 
 # 2. Mise en place de la VM.
 <details>
