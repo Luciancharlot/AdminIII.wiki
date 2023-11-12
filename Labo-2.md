@@ -187,6 +187,36 @@ Pareil avec la commande dcdiag /test:DNS
 ![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/37cdf508-8496-4edc-8221-8e900c59a958)
 ***
 </details>
+<details>
+<summary style="cursor: pointer; list-style-type: none;">2.5 Configuration DHCP</summary>
+
+Pour que notre Windows Serveur en tant que DHCP fonctionne, il faut configurer celui-ci complètement pour pouvoir le lancer.  
+Pour se faire, nous devrons aller dans les propriétés de notre DHCP, qu'on peut trouver en tapant simplement "DHCP" dans notre barre de recherche Windows.  
+Une fois dans les propriétés, vous aurez accès à un répertoire nommé windows-server.grp34.lab avec dedans une catégorie IPv4 et IPv6.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/1e40b487-c4e0-4acf-a7f8-42d590f75500)
+***
+Dans notre cas c'est l'IPv4 qui nous intéresse, il faudra faire un clic droit sur celui-ci et faire "New Scope". Cette manoeuvre va nous faire apparaître un menu de configuration. Nous pourrons passer la première étape pour démarrer la configuration.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/757b7e66-e0b5-4941-ac4e-ccef0f131c02)
+***
+Il faudra donner un nom à ce scope afin de pouvoir l'identifier. Et bien évidemment il faudra donner une adresse de début et une de fin pour ce DHCP.  
+Nous pourrons ensuite laisser les étapes par défaut jusqu'à la prochaine étape d'adressage.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/8da01015-0e43-4444-a8fb-e4e7161e0d7c)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/917e0dc7-5821-48c6-a9af-d25ec826b4f2)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/b320d1a7-0b4f-49c2-9934-587959319594)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/cba7ddf9-93db-419e-b1c7-11e9225c1b59)
+***
+N'ayant pas de router, par défaut nous allons mettre la même défault gateway que pour notre Windows Server (172.31.234.254). Et on pourra encore passer les étapes en laissant les valeurs par défaut jusqu'à la finalisation de la configuration.
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/0471c47d-4ddf-4230-bff5-044548e543c1)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/6c0e355a-c30c-413f-bd9e-a9d9c429b7ac)
+***
+Une fois que tout ça est fait, il faudra redémarrer la machine pour s'assurer que tout est bien mis en place.
+
+</details>
 
 # 3. Questions
 <details>
