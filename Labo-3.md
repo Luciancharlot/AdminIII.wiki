@@ -55,24 +55,29 @@ Il faudra lors de l'ajout déclarer le nom du groupe auquel vous souhaitez ajout
 
 
 </details>
-<details><summary style="cursor: pointer; list-style-type: none;">1.2 Changer le Hostname et le nom iqn de l'ESXi.</summary>
-Une fois connecté par SSH à notre machine hôte, il suffira pour changer le Hostname de rentrer la commande "esxcli  system hostname set --host=esx341".  
+<details><summary style="cursor: pointer; list-style-type: none;">1.2 Ajouter un ordinateurs dans le domaine.</summary>
+Contrairement aux étapes précédentes, l'ajout d'un ordinateur nécessitera une étape supplémentaire pour se faire.  
+Il faudra aller dans les propriétés de l'ordinateur cible et y changer son nom et l'inclure dans le domaine.
 
 ***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/35ca846f-7f10-410b-9933-0ef8bd597e3c)
+***
 
-![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/6e38ec38-1538-435c-a8d6-af284d0475fa)
+Nous l'appellerons "Client", et nous le mettrons membre d'un domaine qui est "grp34.lab".
 
 ***
-Pour changer le nom iqn, on tapera la commande "esxcli iscsi adapter set -A vmhba64 -n iqn.1998-01.com.vmware:esx341:1013172761:64".
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/73d6a0e4-9795-4fdb-abe3-938ecc74fae7)
+***
+Nous redémarrerons ensuite l'ordinateur Client pour prendre en compte les changements. Une fois redémarré, dans l'ADOC de notre Windows Server, nous pourrons apercevoir un nouvel ordinateur qui porte le nom Client.
 
 ***
-![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/40a40f61-560e-419f-8868-cf8bdfc7969a)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/04eabe82-66a2-4e4d-8591-e7f25f55377b)
+***
+Il nous suffira alors de le déplacer en faisant un clic droit dessus, un clic sur "Move" et de sélectionner l'OU "Ordinateurs" que nous avons créé auparavant.
 
-
-</details> 
-<details><summary style="cursor: pointer; list-style-type: none;">1.3 /!\ DESACTIVER le service SSH après utilisation!</summary>
-Une fois les modifications faites, il faudra désactiver le service SSH! Pour ce faire il suffit de refaire le point 1.1, mais pour cette fois ci, le désactiver.
-</details>
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/dfffd7c1-d213-4caa-a040-f87a762670dd)
+***
 
 # 2. Mise en place de la VM.
 <details>
