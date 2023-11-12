@@ -1,2 +1,2 @@
 > Groupe 3TL1-5  
-Auteur : 
+Auteur : Bryan Devos, Lucian Charlot, Louis Delaunois, Amaury Grotard
