@@ -1,5 +1,6 @@
 > Groupe 3TL1-5  
 Auteur : Bryan Devos, Lucian Charlot, Louis Delaunois, Amaury Grotard
+Date d'édition : 12/11/2023
 
 # 1. Prise en main de la console ADUC
 <details>
