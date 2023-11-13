@@ -110,3 +110,86 @@ Pour ce qui est des conditions, nous allons juste décocher le fait que le scrip
 
 
 </details>
+<details>
+<summary style="cursor: pointer; list-style-type: none;">1.2 Désactiver
+automatiquement des comptes utilisateurs Active Directory</summary>
+Il se peut parfois que l'on ai besoin d'automatiser des tâches pour nous faciliter les choses, et pour ça sur Windows il existe le "Task Scheduler".  
+Pour créer une tâche qui se fera automatiquement, il faudra aller dans ce Task Scheduler et en créer une en cliquant sur "Create Task". On aura alors une nouvelle fenêtre qui va s'afficher. On devra donner un nom à cette tâche et la décrire.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/5b8c6e35-f5bf-412b-9e9c-0099fee23e6b)
+***
+Une fois fait, nous pourrons choisir la récurrence de cette tâche. Elle peut s'exécuter une seule fois comme le faire plusieurs fois dans la journée. Dans notre cas, nous voulons que celle-ci s'exécute toutes les heures.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/014cb0ec-df55-4631-abc8-d36a77c93ea3)
+***
+Pour l'étape d'après, nous allons devoir attacher un script à cette tâche. Notre script est en PowerShell et se basera sur un fichier CSV pour ajouter un/des utilisateur(s).
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/81daedac-52e8-457f-b2aa-828cde375b0e)
+***
+Pour ce qui est des conditions, nous allons juste décocher le fait que le script s'arrête en cas de mise en économie d'énergie. De même pour l'option que arrête le script après 3 jours.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/b173fc34-11b4-4285-9981-1b1d44949422)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/ccacd98b-f722-4572-9c5e-f59372e431e4)
+***
+
+
+</details>
+<details>
+<summary style="cursor: pointer; list-style-type: none;">1.3 Débloquer facilement le compte d’un utilisateur ayant dépassé le nombre de
+tentatives de login erroné.</summary>
+Il se peut parfois que l'on ai besoin d'automatiser des tâches pour nous faciliter les choses, et pour ça sur Windows il existe le "Task Scheduler".  
+Pour créer une tâche qui se fera automatiquement, il faudra aller dans ce Task Scheduler et en créer une en cliquant sur "Create Task". On aura alors une nouvelle fenêtre qui va s'afficher. On devra donner un nom à cette tâche et la décrire.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/5b8c6e35-f5bf-412b-9e9c-0099fee23e6b)
+***
+Une fois fait, nous pourrons choisir la récurrence de cette tâche. Elle peut s'exécuter une seule fois comme le faire plusieurs fois dans la journée. Dans notre cas, nous voulons que celle-ci s'exécute toutes les heures.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/014cb0ec-df55-4631-abc8-d36a77c93ea3)
+***
+Pour l'étape d'après, nous allons devoir attacher un script à cette tâche. Notre script est en PowerShell et se basera sur un fichier CSV pour ajouter un/des utilisateur(s).
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/81daedac-52e8-457f-b2aa-828cde375b0e)
+***
+Pour ce qui est des conditions, nous allons juste décocher le fait que le script s'arrête en cas de mise en économie d'énergie. De même pour l'option que arrête le script après 3 jours.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/b173fc34-11b4-4285-9981-1b1d44949422)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/ccacd98b-f722-4572-9c5e-f59372e431e4)
+***
+
+
+</details><details>
+<summary style="cursor: pointer; list-style-type: none;">1.4 Modifier
+automatiquement des informations sur des comptes utilisateur</summary>
+Il se peut parfois que l'on ai besoin d'automatiser des tâches pour nous faciliter les choses, et pour ça sur Windows il existe le "Task Scheduler".  
+Pour créer une tâche qui se fera automatiquement, il faudra aller dans ce Task Scheduler et en créer une en cliquant sur "Create Task". On aura alors une nouvelle fenêtre qui va s'afficher. On devra donner un nom à cette tâche et la décrire.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/5b8c6e35-f5bf-412b-9e9c-0099fee23e6b)
+***
+Une fois fait, nous pourrons choisir la récurrence de cette tâche. Elle peut s'exécuter une seule fois comme le faire plusieurs fois dans la journée. Dans notre cas, nous voulons que celle-ci s'exécute toutes les heures.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/014cb0ec-df55-4631-abc8-d36a77c93ea3)
+***
+Pour l'étape d'après, nous allons devoir attacher un script à cette tâche. Notre script est en PowerShell et se basera sur un fichier CSV pour ajouter un/des utilisateur(s).
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/81daedac-52e8-457f-b2aa-828cde375b0e)
+***
+Pour ce qui est des conditions, nous allons juste décocher le fait que le script s'arrête en cas de mise en économie d'énergie. De même pour l'option que arrête le script après 3 jours.
+
+***
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/b173fc34-11b4-4285-9981-1b1d44949422)
+![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/ccacd98b-f722-4572-9c5e-f59372e431e4)
+***
+
+
+</details>
