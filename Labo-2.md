@@ -7,9 +7,12 @@ Auteur : Bryan Devos, Lucian Charlot
 Pour accéder à la machine hôte de notre interface ESXi en SSH, nous devons d'abord activer le protocole.  
 Pour ce faire, il faut aller dans l'onglet "Gérer" dans notre interface ESXi. Dans l'onglet "Services" on aura une liste reprenant les différents services disponibles. Il faudra activer le service "TSM-SSH".
 
-***
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Image</summary> 
 
 ![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/6b8123bb-a71e-4ce9-9d9d-e771c91c2c4b)  
+
+</details>
 
 ***
 
