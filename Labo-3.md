@@ -96,7 +96,7 @@ Une fois fait, nous pourrons choisir la récurrence de cette tâche. Elle peut s
 ***
 ![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/014cb0ec-df55-4631-abc8-d36a77c93ea3)
 ***
-Pour l'étape d'après, nous allons devoir attacher un script à cette tâche. Notre script est en PowerShell et se basera sur un fichier CSV pour ajouter un/des utilisateur(s).
+Pour l'étape d'après, nous allons devoir attacher un script à cette tâche. [Notre script](https://github.com/Luciancharlot/AdminIII/blob/main/CreateUser.ps1) est en PowerShell et se basera sur un fichier CSV pour ajouter un/des utilisateur(s).
 
 ***
 ![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/81daedac-52e8-457f-b2aa-828cde375b0e)
