@@ -5,7 +5,9 @@ Date d'édition : 22/12/2023
 # 1. Partage de fichiers
 <details>
 <summary style="cursor: pointer; list-style-type: none;">1.1 Créer un groupe de sécurité "HR"</summary>
-Le partage de fichiers se fait avec un groupe de personnes spécifiques. Pour cet exemple, nous avons pour objectif de partager des fichiers avec un groupe nommé "HR". On va donc commencer par créer ce groupe dans notre AD de notre Windows Server. Les étapes sont les mêmes que dans le labo 3.
+
+Le partage de fichiers se fait avec un groupe de personnes spécifiques. Pour cet exemple, nous avons pour objectif de partager des fichiers avec un groupe nommé "HR".    
+On va donc commencer par créer ce groupe dans notre AD de notre Windows Server. Les étapes sont les mêmes que dans le labo 3.
   
 Dans l'onglet "Tools" de notre server manager, nous allons aller dans "Active Directory Users and Computers" et on va créer notre nouveau groupe dans le domaine.
   
