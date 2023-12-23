@@ -83,75 +83,166 @@ Par défaut, le niveau de permission sera en lecture seulement, il suffira de ch
 
 </details>
 
-***
-
-On verifie notre disque sur l'ordinateur en se randant sur sur le poste utilisateur que vous avez ajouté au groupe de sécurité plus haut, et aller dans l'invite de commande et tapez la commande suivante ``gpupdate /force``.
-
-<details>
-<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
-
-![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/1c6c63bc-163f-471a-bb76-0d2cc6928c5e)
-</details>
+Et ensuite, il vous reste à cliquer sur "Share". Voici votre dossier partagé pour le groupe HR. mais il manque encore le mappage d'un disque réseaux afin qu'ils aient un accès aux fichiers. ceci est expliqué à l'étape suivante.
 
 ***
 
-Et ensuite rendez vous dans votre explorateur de fichier et dans 'This PC' vous devrez apercevoir le disque réseau apparaître.
-<details>
-<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
-
-![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/5d39720c-2d8a-4b97-ae55-dcfdba5bd36d)
-
-</details>
-
-</details>
-
-# 2. Exécution automatique du script
-
-<details>
-<summary style="cursor: pointer; list-style-type: none;">1. Création des scripts</summary>
-
-Pour permettre à nos utilisateurs ayant accès aux deux fichiers partagés 'utilisateurs.csv' et 'suppression.csv' de créer et supprimer des utilisateurs en utilisant ces fichiers CSV, nous allons développer deux scripts. Ces scripts liront les deux fichiers CSV et se baseront sur leur structure pour effectuer la création et la suppression des utilisateurs. 
-
-Commencez par ouvrir Windows PowerShell ISE pour démarrer ce processus.
-
+Cela dit , il pourrait être utile de déjà placer votre fichier [utilisateurs.csv](https://github.com/Luciancharlot/AdminIII/blob/main/utilisateurs.csv) dans ce dossier partagé, qui lors du mappage se retrouvera disponible sur le disque.
 
 <details>
 <summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
 
-![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/07958d73-35ae-48f6-9dd2-786c9183c8b4)
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/5dba32df-acd0-493f-93cf-dadc7d2814b5)
 
 </details>
 
 ***
 
-Ensuite vous devrez copier et coller ses 2 scripts:
-1. [Celle de création](https://github.com/Luciancharlot/AdminIII/blob/main/utilisateurs.csv) 
-2. [Celle de supression](https://github.com/Luciancharlot/AdminIII/blob/main/supression.csv) 
-
-(Ces deux scripts sont à afficher en Raw ici dans Github pour voir leur vraie syntaxe)
-
-Les fichiers CSV doivent être structurés de cette manière pour que les scripts Powershell fonctionnent.
-
-Pour le premier fichier csv 'utilisateurs.csv', il faut crée les colonnes suivantes :Prénom, Nom, NomUtilisateur, Complet(nom complet), password. Et compléter les bonnes informations dans les bonnes colonnes.
-
-<details>
-<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
-
-![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/8973a1b6-580b-4e5d-a3f8-671a2b6f3e53)
-
 </details>
 
-Pour le deuxième fichier CSV 'suppression.csv'. Il faut simplement créer une colonne : Nom Utilisateur. Et notez le nom
-d'utilisateur, de l'utilisateur qu'on a besoin de supprimer.
 
+<details><summary style="cursor: pointer; list-style-type: none;">1.3 Création d'une GPO pour effectuer un mappage de disque</summary>
+
+Afin de fournir l'accès à nos users HR au(x) fichier(s) de configuration, nous devons créer une GPO (Group Policy Management). Pour cela, rendez-vous dans votre "Server Manager" -> "Tools" -> "Group Policy Management".
 <details>
 <summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
 
-![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/f1b31d71-3005-4318-82a4-c755ae2a199f)
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/6310aa75-69de-40fe-94ae-c9b7d5581dc8)
 
 </details>
 
 ***
 
+Ensuite, faites un click-droit sur votre domaine se trouvant dans "Forest: votrenomdedomaine" -> "Domains" -> "votrenomdedomaine". Cliquez sur "Create a GPO in this domain..."
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/fc35cbfa-e714-4c2c-aa68-d90233ab5121)
+
+</details>
+
+***
+
+Nommez la "MappageDisk", en source "none".
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/859ba834-dcbd-4be9-b530-2b6acf90c59a)
+
+</details>
+
+***
+
+Votre GPO s'affichera en dessous de votre "Default Domain", vous devrez faire clique-droit dessus et "edit" afin d'atteindre sa configuration. Une fois dans l'edit, vous devrez vous rendre dans "User configuration" -> "Windows settings" -> click-gauche sur "Drive maps", et vous arriverez sur la page imagée ci-dessous.
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/9bd54ee1-f730-4ac8-8e04-836b7f814539)
+
+</details>
+
+***
+
+Vous devrez faire click-droit dans la zone blanche de droite et faire "new" -> "Mapped Drive". Vous arriverez dans les propriétés à définir pour votre disque mappé. Vous devrez entrer dans "location" le chemin **RESEAU** de votre fichier partagé (que vous obtenez en allant dans les "propriétés" du dossier, "partage" et vous copiez le chemin réseau), et appliquer "Show this drive" et "Show all drives" en bas. Ensuite "Apply" et "Ok".
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/87799e41-6fd4-41d8-828d-4e16e7cd21ee)
+
+</details>
+
+*** 
+
+Revenez ensuite sur votre fenêtre "Group Policy Management". Cette fois-ci cliquez (click-gauche) sur votre "MappageDisk", et ensuite dans "Security Filtering" cliquez sur "Add". Vous ajouterez pour un **Object** = "User, Group, or Built-in security principal", pour votre **location** (domaine) = "grp34.lab" (dans notre cas), un Object Name = "HR" en tapant dans la zone blanche en bas. cliquez ensuite sur "Ok".
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/a3d2677e-f52d-4e2d-80f4-3506eb6cfd8d)
+
+</details>
+
+***
+
+Afin d'appliquer ces changement, ouvrez une commande via "Ctrl-R", et en tapant ouvrir: "cmd" puis "ok". Entrez la commande `gpupdate /force` puis "enter". Vous devriez voir votre disque réseau apparaître en dessous de votre disque principal `C:`.
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/d1f28a06-e2c3-4c71-9b0f-e90c370bb89d)  
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/3c298f77-0e1c-4b25-9925-4c3455afc34a)
 
 
+</details>
+
+***
+
+Votre disque réseau basé sur votre fichier partagé est désormais créé, et contient votre `utilisateurs.csv` précédemment déplacé dans le fichier.
+
+</details>
+
+
+# 2 Exécution automatique du script
+
+<details>
+<summary style="cursor: pointer; list-style-type: none;">2.1 Création des automatisations</summary>
+
+Afin d'automatiser les scripts, Ouvrez votre "Tasks Scheduler" depuis le Dashboard de votre "Server Manager". Ensuite, dans l'espace blanc répertoriant vos tâches, faites "click-droit" et `Create new task...`.
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/f151c034-5d77-413f-94b3-8d381a8c960c)
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/e7057b2a-e555-46ee-831d-78a1949eec1a)
+
+
+</details>
+
+***
+
+Nous allons appeler cette tâche "auto users", qui sera la tâche qui rafraîchira les utilisateurs contenu dans `utilisateurs.csv`. Sélectionnez la case permettant l'exécution malgré que l'on soit déconnecté, ainsi que les plus haut privilèges.
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/60f9d0be-b13c-46ca-9fbd-cc8828388c1d)
+
+</details>
+
+***
+
+Ensuite, dans "Triggers" (déclenchements), vous ferez "New" -> cliquez sur "Daily" -> "repeat task every : "1 hour" -> vérifiez qu'elle est bien "enabled". Puis "Ok".
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/daaa3adc-b6fd-4fe7-ac86-8d71c5203f01)
+
+</details>
+
+***
+
+Par la suite, dans "Actions", vous allez sélectionner les scripts à exécuter. Pour cela cliquez "New" -> action : "Start a programm" -> et naviguez afin de trouver votre fichier `Create.ps1` (qui pour nous se trouve dans un dossier "scripts" sur le bureau). Appuiez ensuite sur "Ok".
+Vous allez refaire une **DEUXIEME** action, toute identique, mais en allant chercher le fichier `Delete.ps1`. Vous devriez désormais avoir définit vos 2 actions.
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/f7ca00f9-f40c-4009-91b9-ed777993889d)  
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/d694e139-b983-41f3-bda6-6f70a27ac63d)
+
+</details>
+
+***
+
+Pour finir, dans "Conditions", **décochez** la conditition "Start the task only if the computer is on AC power", et vérifiez que le reste des conditions est bien comme dans l'image ci-dessous. si oui, cliquez sur "Ok".
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/a033893a-1a66-4ace-bd0e-947e1293b231)
+
+</details>
+
+***
+
+Vous êtes au bout ! Vous avez désormais des scripts automatisés, basés sur un fichier de configuration atteignable et modifiable par les utilisateurs de la zone "HR".
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/120590260/fd556ac4-8f3e-4523-9fbd-0222a72ad411)
+
+</details>
