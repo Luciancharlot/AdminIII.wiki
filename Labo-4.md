@@ -150,19 +150,6 @@ d'utilisateur, de l'utilisateur qu'on a besoin de supprimer.
 </details>
 
 ***
-Pour ce qui est des conditions, nous allons juste décocher le fait que le script s'arrête en cas de mise en économie d'énergie. De même pour l'option que arrête le script après 3 jours.
 
-<details>
-<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
-
-![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/b173fc34-11b4-4285-9981-1b1d44949422)
-![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/ccacd98b-f722-4572-9c5e-f59372e431e4)
-
-</details>
-
-***
-
-
-</details>
 
 
