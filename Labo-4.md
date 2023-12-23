@@ -83,40 +83,69 @@ Par défaut, le niveau de permission sera en lecture seulement, il suffira de ch
 
 </details>
 
-</details>
+***
 
-# 2. Automatisation de tâches
-
-<details>
-<summary style="cursor: pointer; list-style-type: none;">1.1 Créer
-automatiquement des comptes utilisateurs Active Directory</summary>
-Il se peut parfois que l'on ai besoin d'automatiser des tâches pour nous faciliter les choses, et pour ça sur Windows il existe le "Task Scheduler".  
-Pour créer une tâche qui se fera automatiquement, il faudra aller dans ce Task Scheduler et en créer une en cliquant sur "Create Task". On aura alors une nouvelle fenêtre qui va s'afficher. On devra donner un nom à cette tâche et la décrire.
+On verifie notre disque sur l'ordinateur en se randant sur sur le poste utilisateur que vous avez ajouté au groupe de sécurité plus haut, et aller dans l'invite de commande et tapez la commande suivante ``gpupdate /force``.
 
 <details>
 <summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
 
-![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/5b8c6e35-f5bf-412b-9e9c-0099fee23e6b)
+![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/1c6c63bc-163f-471a-bb76-0d2cc6928c5e)
+</details>
+
+***
+
+Et ensuite rendez vous dans votre explorateur de fichier et dans 'This PC' vous devrez apercevoir le disque réseau apparaître.
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/5d39720c-2d8a-4b97-ae55-dcfdba5bd36d)
+
+</details>
+
+</details>
+
+# 2. Exécution automatique du script
+
+<details>
+<summary style="cursor: pointer; list-style-type: none;">1. Création des scripts</summary>
+
+Pour permettre à nos utilisateurs ayant accès aux deux fichiers partagés 'utilisateurs.csv' et 'suppression.csv' de créer et supprimer des utilisateurs en utilisant ces fichiers CSV, nous allons développer deux scripts. Ces scripts liront les deux fichiers CSV et se baseront sur leur structure pour effectuer la création et la suppression des utilisateurs. 
+
+Commencez par ouvrir Windows PowerShell ISE pour démarrer ce processus.
+
+
+<details>
+<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/07958d73-35ae-48f6-9dd2-786c9183c8b4)
 
 </details>
 
 ***
-Une fois fait, nous pourrons choisir la récurrence de cette tâche en allant dans l'onglet "Triggers" et en en créant une nouvelle. Elle peut s'exécuter une seule fois comme le faire plusieurs fois dans la journée. Dans notre cas, nous voulons que celle-ci s'exécute toutes les heures.
+
+Ensuite vous devrez copier et coller ses 2 scripts:
+1. [Celle de création](https://github.com/Luciancharlot/AdminIII/blob/main/utilisateurs.csv)
+2. [Celle de supression](https://github.com/Luciancharlot/AdminIII/blob/main/supression.csv)   
+
+Les fichiers CSV doivent être structurés de cette manière pour que les scripts Powershell fonctionnent.
+
+Pour le premier fichier csv 'utilisateurs.csv', il faut crée les colonnes suivantes :Prénom, Nom, NomUtilisateur, Complet(nom complet), password. Et compléter les bonnes informations dans les bonnes colonnes.
 
 <details>
 <summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
 
-![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/014cb0ec-df55-4631-abc8-d36a77c93ea3)
+![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/8973a1b6-580b-4e5d-a3f8-671a2b6f3e53)
 
 </details>
 
-***
-Pour l'étape d'après, nous allons devoir attacher un script à cette tâche. Pour ce faire il faut se rendre sur l'onglet "Actions" et cliquer sur "New". [Notre script](https://github.com/Luciancharlot/AdminIII/blob/main/CreateUser.ps1) est en PowerShell et se basera sur un fichier CSV pour ajouter un/des utilisateur(s).
+Pour le deuxième fichier CSV 'suppression.csv'. Il faut simplement créer une colonne : Nom Utilisateur. Et notez le nom
+d'utilisateur, de l'utilisateur qu'on a besoin de supprimer.
 
 <details>
 <summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
 
-![image](https://github.com/Luciancharlot/AdminIII/assets/117582919/81daedac-52e8-457f-b2aa-828cde375b0e)
+![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/f1b31d71-3005-4318-82a4-c755ae2a199f)
 
 </details>
 
@@ -135,48 +164,5 @@ Pour ce qui est des conditions, nous allons juste décocher le fait que le scrip
 
 
 </details>
-<details>
-<summary style="cursor: pointer; list-style-type: none;">1.2 Modifier
-automatiquement des informations sur des comptes utilisateur</summary>
-Comme pour la création d'utilisateur, il faudra commencer par créer une nouvelle tâche qu'on nommera ici "UpdateUser".
 
-<details>
-<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
 
-![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/9d94f5ec-e2c7-48ec-852d-9df42bf7f1dc)
-
-</details>
-
-***
-
-Ensuite nous allons également pouvoir ajouter une nouvelle action avec [notre script](https://github.com/Luciancharlot/AdminIII/blob/main/UpdateUser).
-
-<details>
-<summary style="cursor: pointer; list-style-type: none;">Aide visuelle(image)</summary> 
-
-![image2](https://github.com/Luciancharlot/AdminIII/assets/91597965/0bce2717-d092-4a9a-9caa-1cbcbb39e67c)
-
-</details>
-
-***
-
-Comme nous n'avons pas besoin de récurrence pour ce script il ne sera pas nécessaire d'ajouter des "Triggers" ou "Conditions".
-Pour les 2 scripts suivant ce sera pareil que celui ci en changeant bien les scripts.
-
-</details>
-
-<details>
-<summary style="cursor: pointer; list-style-type: none;">1.3 Débloquer facilement le compte d’un utilisateur ayant dépassé le nombre de
-tentatives de login erroné.</summary>
-
-Pareil que le 1.2 mais avec [ce script](https://github.com/Luciancharlot/AdminIII/blob/main/UnlockUser)
-
-</details>
-
-<details>
-<summary style="cursor: pointer; list-style-type: none;">1.4 Désactiver
-automatiquement des comptes utilisateurs Active Directory</summary>
-
-Pareil que le 1.2 mais avec [ce script](https://github.com/Luciancharlot/AdminIII/blob/main/DeleteUser)
-
-</details>
