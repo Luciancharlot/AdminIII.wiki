@@ -125,8 +125,10 @@ Commencez par ouvrir Windows PowerShell ISE pour démarrer ce processus.
 ***
 
 Ensuite vous devrez copier et coller ses 2 scripts:
-1. [Celle de création](https://github.com/Luciancharlot/AdminIII/blob/main/utilisateurs.csv)
-2. [Celle de supression](https://github.com/Luciancharlot/AdminIII/blob/main/supression.csv)   
+1. [Celle de création](https://github.com/Luciancharlot/AdminIII/blob/main/utilisateurs.csv) 
+2. [Celle de supression](https://github.com/Luciancharlot/AdminIII/blob/main/supression.csv) 
+
+(Ces deux scripts sont à afficher en Raw ici dans Github pour voir leur vraie syntaxe)
 
 Les fichiers CSV doivent être structurés de cette manière pour que les scripts Powershell fonctionnent.
 
