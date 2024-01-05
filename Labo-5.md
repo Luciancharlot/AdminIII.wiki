@@ -2,7 +2,7 @@
 Auteur : Bryan Devos, Lucian Charlot, Louis Delaunois, Amaury Grotard  
 Date d'édition : 05/01/24
 
-# 1. Partage de fichiers
+# 1. Configuration ESX(2)
 <details>
 <summary style="cursor: pointer; list-style-type: none;">1.1 Créer un groupe de sécurité "HR"</summary>
 
