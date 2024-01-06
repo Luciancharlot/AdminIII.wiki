@@ -245,4 +245,7 @@ Un GPO permet de définir facilement des paramètres de sécurité, des configur
 <summary style="cursor: pointer; list-style-type: none;">Dans les User Groups, quelle est la différence entre un Security Group et un
 Distribution group? Quels sont les scopes possible d’un Security Group et à quoi
 correspond chaque scope?</summary>
+
+![image](https://github.com/Luciancharlot/AdminIII/assets/91597965/8f350da6-a0a0-46e6-b320-fc70a02c83c8)
+
 </details>
